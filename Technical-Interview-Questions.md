@@ -55,6 +55,6 @@ We'll have a separate program *checkForConfirm.py* that verifies messages sent i
     root@6b12a003e50d:  ./pull.py  # This program will pull down email responses
 
 
-
+You can see a close up of some of the actual output in this[PDF].(https://github.com/mchirico/email/blob/master/docs/closeUpofProcesses.pdf)
 
     
