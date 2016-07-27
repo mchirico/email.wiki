@@ -57,4 +57,15 @@ We'll have a separate program *checkForConfirm.py* that verifies messages sent i
 
 You can see a close up of some of the actual output in this[PDF].(https://github.com/mchirico/email/blob/master/docs/closeUpofProcesses.pdf)
 
+
+# Issues
+
+Google limits 2,000 emails per day, per account [Google Policy](https://support.google.com/a/answer/166852?hl=en); however, since this system is decoupled, several email accounts can be used.  Therefore, using 5 accounts, we could reach our goal of 10,000 emails per day.
+
+Database?  It wasn't possible to complete a bigQuery working prototype in a few hours.  However, with an extra hour this is *VERY* possible.  You can see some of the raw code in *bigQuery.py*
+
+The Docker example doesn't work for you... True. You'll need to setup your own security keys.  Note the Docker command to access these keys locally, without giving the whole world access.
+
+    docker run -it --rm -v ~/.credentialsEmail:/root/.credentialsEmail mchirico/email /bin/bash  -c 'cd /email && /bin/bash' 
+
     
