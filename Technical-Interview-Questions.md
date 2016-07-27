@@ -29,3 +29,19 @@ Google software was used in this prototype for the following reasons.
 * We want the security of Gmail. Note (custom domains could be used).
 * We want to leverage a secure, reliable Pub/Sub system, where we can allocate, assign and or delete keys as needed.
 * We want to prototype to be scaleable. Our year concern is working on unexpected peripheral issues. 
+
+
+
+## Quick Verification
+
+Running the docker image.
+
+    ./runDocker.sh
+    ./pubScribPub.py  # This send messages (not email yet), into the cloud
+    ./pubScribWaitForMessageAndSend.py  # This will receive message from the cloud and send Email.
+
+Okay, quick recap on the above.  We're not sure how we're going to get the content in an email.  It's going to be obtained through some RESTful API.  The *pubScribPub.py* will be used to collect that data. It can be run from anywhere -- Raspberry Pi, Docker Image on AWS, Mac OS.  This is a completely isolated Publish Scribe component, which has it's own security credentials on a secure.json file.  The key in this file only gives access to the Topic.  We're using Google's topic, so we don't have to worry about setup and ssl.
+
+Also, since we're using a Pub/Scrib system, leverage fan-in or fan-out to produce more clients.  In fact, we could add 100's of subscribers.
+
+    ./
