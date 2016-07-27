@@ -15,6 +15,7 @@ First, we'll assume that this is a real requirement. It's not an interview quest
 * Demonstrate how 10,000+ emails can be delivered per day; however, verify 300 per day.
 * Prototype must be available as a Docker image (other people need to try out ideas). Plus, we don't want to waste a lot of time getting someone up-to-speed on how to run this design.
 * The prototype must be decoupled.  We'll make parts of this prototype decoupled leveraging Pub/Sub.  Hence any part could be done in any language, they would just need to be able to communicate with the Pub/Sub system.
+* We need to collect responses -- can't just send out email (that's spamy). Need to put in interactive hooks.
 
 
 ### Relaxing the following requirements
@@ -44,4 +45,16 @@ Okay, quick recap on the above.  We're not sure how we're going to get the conte
 
 Also, since we're using a Pub/Scrib system, leverage fan-in or fan-out to produce more clients.  In fact, we could add 100's of subscribers.
 
-    ./
+### Continuing with commands
+
+    root@6b12a003e50d: ./checkForConfirm.py  # Verify msg in cloud get received
+
+
+We'll have a separate program *checkForConfirm.py* that verifies messages sent into the cloud were received at the other end.  Each message has an id, and we can put this id into a database.
+
+    root@6b12a003e50d:  ./pull.py  # This program will pull down email responses
+
+
+
+
+    
