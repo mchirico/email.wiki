@@ -2,3 +2,30 @@
 
 
 This is a possible option to the following [Technical Interview Questions](https://gist.github.com/davisshaver/3ea536accc8b7611d34e67699036d8b8#file-engineer-md)
+
+However, let's change some of the requirements:
+
+First, we'll assume that this is a real requirement. It's not an interview question, which changes things. That means, it's a good untested idea.  And, without quickly getting a working prototype up and running, we'll have now way to test ideas out on users.  Plus, proof of concept is very important.  Also, it goes without saying, since it's an email system (even the prototype) security is a top concern and so is sharing this working prototype with untrusted 3rd parties.
+
+### Adding the following requirements
+
+* Assume this isn't an interview question, but a real problem (That changes things).
+* Build a working prototype in a matter of hours.
+* Security is a high concern with the working prototype (Assume it's really going to be used). 
+* Demonstrate how 10,000+ emails can be delivered per day; however, verify 300 per day.
+* Prototype must be available as a Docker image (other people need to try out ideas). Plus, we don't want to waste a lot of time getting someone up-to-speed on how to run this design.
+* The prototype must be decoupled.  We'll make parts of this prototype decoupled leveraging Pub/Sub.  Hence any part could be done in any language, they would just need to be able to communicate with the Pub/Sub system.
+
+
+### Relaxing the following requirements
+
+* We don't care about code design -- that has to be working within a few hours, it will be a live working prototype; but, we're problem going to throw away most of the code. 
+
+
+## Software Used in Prototype
+
+Google software was used in this prototype for the following reasons.
+
+* We want the security of Gmail. Note (custom domains could be used).
+* We want to leverage a secure, reliable Pub/Sub system, where we can allocate, assign and or delete keys as needed.
+* We want to prototype to be scaleable. Our year concern is working on unexpected peripheral issues. 
