@@ -37,8 +37,8 @@ Google software was used in this prototype for the following reasons.
 Running the docker image.
 
     ./runDocker.sh
-    ./pubScribPub.py  # This send messages (not email yet), into the cloud
-    ./pubScribWaitForMessageAndSend.py  # This will receive message from the cloud and send Email.
+    root@6b12a003e50d: ./pubScribPub.py  # This send messages (not email yet), into the cloud
+    root@6b12a003e50d: ./pubScribWaitForMessageAndSend.py  # This will receive message from the cloud and send Email.
 
 Okay, quick recap on the above.  We're not sure how we're going to get the content in an email.  It's going to be obtained through some RESTful API.  The *pubScribPub.py* will be used to collect that data. It can be run from anywhere -- Raspberry Pi, Docker Image on AWS, Mac OS.  This is a completely isolated Publish Scribe component, which has it's own security credentials on a secure.json file.  The key in this file only gives access to the Topic.  We're using Google's topic, so we don't have to worry about setup and ssl.
 
